@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { 
   Mail, 
   Phone, 
@@ -14,7 +16,8 @@ import {
   CheckCircle,
   Clock,
   MessageCircle,
-  Award
+  Award,
+  AlertCircle
 } from "lucide-react";
 
 interface ContactFormData {
@@ -56,17 +59,39 @@ export default function Contact({ onSubmit }: ContactProps) {
     console.log(`Form field ${field} updated:`, value);
   };
 
+  const { toast } = useToast();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      const response = await apiRequest("/api/consultations", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (response.success) {
+        setIsSubmitted(true);
+        onSubmit?.(formData);
+        toast({
+          title: "¡Consulta enviada!",
+          description: "Te contactaré en menos de 24 horas.",
+        });
+        console.log("Contact form submitted successfully:", formData);
+      } else {
+        throw new Error(response.message || "Error al enviar consulta");
+      }
+    } catch (error: any) {
+      console.error("Error submitting contact form:", error);
+      toast({
+        title: "Error al enviar consulta",
+        description: error.message || "Intenta nuevamente en unos minutos.",
+        variant: "destructive",
+      });
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-      onSubmit?.(formData);
-      console.log("Contact form submitted:", formData);
-    }, 2000);
+    }
   };
 
   const handleReset = () => {
