@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useInView } from "react-intersection-observer";
 import { TrendingUp, Users, Target, Award, ArrowRight } from "lucide-react";
 
 interface CaseStudy {
@@ -20,6 +21,8 @@ interface CaseStudiesProps {
 
 export default function CaseStudies({ onViewMore }: CaseStudiesProps) {
   const [activeFilter, setActiveFilter] = useState("all");
+  const { ref: sectionRef, inView } = useInView({ threshold: 0.2 });
+  const { ref: headerRef, inView: headerInView } = useInView({ threshold: 0.5 });
 
   //todo: remove mock functionality
   const categories = [
@@ -134,13 +137,13 @@ export default function CaseStudies({ onViewMore }: CaseStudiesProps) {
         </div>
 
         {/* Animated Tags Display */}
-        <div className="mb-12 overflow-hidden">
+        <div className="mb-12 overflow-hidden relative">
           <div className="flex gap-4 animate-marquee">
             {caseStudies.flatMap(study => study.tags).map((tag, index) => (
               <Badge 
                 key={index}
                 variant="secondary" 
-                className="whitespace-nowrap px-4 py-2 text-sm font-medium"
+                className="whitespace-nowrap px-4 py-2 text-sm font-medium hover:scale-105 transition-transform duration-300 animate-pulse-glow"
               >
                 {tag}
               </Badge>
