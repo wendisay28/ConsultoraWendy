@@ -38,10 +38,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div style={{ backgroundColor: 'transparent' }}>
       <Header onNavigate={handleNavigation} />
       
-      <main>
+      <main style={{ backgroundColor: 'transparent' }}>
         <Hero 
           onGetStarted={() => scrollToSection("#contact")}
           onWatchVideo={() => console.log("Video play requested")}

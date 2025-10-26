@@ -49,27 +49,34 @@ export default function Hero({ onGetStarted, onWatchVideo }: HeroProps) {
     <section 
       ref={heroRef}
       id="hero" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden" 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent" 
       data-testid="section-hero"
+      style={{
+        backgroundColor: 'transparent',
+        backgroundImage: 'none'
+      }}
     >
-      {/* Floating Background Elements */}
+      {/* Floating Background Elements - Ajustados para ser más sutiles */}
       <div className="absolute inset-0 z-0">
         <div 
-          className="absolute top-20 left-10 w-32 h-32 bg-primary/10 rounded-full blur-xl animate-float"
+          className="absolute top-20 left-10 w-32 h-32 bg-primary/5 rounded-full blur-xl animate-float"
           style={{
-            transform: `translate(${mousePosition.x * 10}px, ${mousePosition.y * 5}px)`
+            transform: `translate(${mousePosition.x * 10}px, ${mousePosition.y * 5}px)`,
+            backgroundColor: 'rgba(0, 0, 0, 0.05)'
           }}
         />
         <div 
-          className="absolute top-40 right-20 w-24 h-24 bg-accent/10 rounded-full blur-xl animate-float-delayed"
+          className="absolute top-40 right-20 w-24 h-24 bg-accent/5 rounded-full blur-xl animate-float-delayed"
           style={{
-            transform: `translate(${mousePosition.x * -15}px, ${mousePosition.y * 8}px)`
+            transform: `translate(${mousePosition.x * -15}px, ${mousePosition.y * 8}px)`,
+            backgroundColor: 'rgba(0, 0, 0, 0.03)'
           }}
         />
         <div 
-          className="absolute bottom-32 left-1/4 w-40 h-40 bg-emerald-500/10 rounded-full blur-xl animate-float-slow"
+          className="absolute bottom-32 left-1/4 w-40 h-40 rounded-full blur-xl animate-float-slow"
           style={{
-            transform: `translate(${mousePosition.x * 8}px, ${mousePosition.y * -12}px)`
+            transform: `translate(${mousePosition.x * 8}px, ${mousePosition.y * -12}px)`,
+            backgroundColor: 'rgba(0, 0, 0, 0.02)'
           }}
         />
       </div>
